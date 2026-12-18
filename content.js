@@ -1,13 +1,14 @@
 (() => {
   const root = document.documentElement;
   const CLICK_COOLDOWN_MS = 500;
+  // Yeni arayüz: main header, eski arayüz: primaryColumn. content.css'teki seçiciyle aynı kalmalı.
+  const TAB_LIST =
+    ':is(main header, [data-testid="primaryColumn"]) [role="tablist"]:has([role="tab"])';
   let scheduled = false;
   let lastClick = 0;
 
   function getHomeTabs() {
-    const list = document.querySelector(
-      '[data-testid="primaryColumn"] [role="tablist"]:has(> * > [role="tab"])'
-    );
+    const list = document.querySelector(TAB_LIST);
     return list ? list.querySelectorAll('[role="tab"]') : [];
   }
 
